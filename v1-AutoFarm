@@ -241,18 +241,6 @@ local function autoJoin()
             print("No messages found in webhook.")
             return
         end
-        -- lanjutkan parsing messages / jobId di sini
-    else
-        warn("FETCH FAILED:", ok, response and response.StatusCode, response and response.Body)
-    end
-end
-
-    if response.StatusCode == 200 then
-        local messages = HttpServ:JSONDecode(response.Body)
-        if #messages == 0 then
-            print("No messages found in webhook.")
-            return
-        end
 
         for _, message in ipairs(messages) do
 
@@ -286,10 +274,11 @@ end
             else
                 print("No valid teleport data found in message.")
             end
-		else
-		    print("Error fetching messages, check token and channel ID!")
 		end
+	else
+		print("Error fetching messages, check token and channel ID!")
 	end
+end
 
 while wait(5) do
     autoJoin()
