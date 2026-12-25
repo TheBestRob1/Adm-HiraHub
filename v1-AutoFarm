@@ -272,6 +272,7 @@ local authHeader = token:match("^Bot%s+") and token or ("Bot " .. token)
         end
     else
         print("Error fetching messages, check token and channel ID!")
+		warn("FETCH STATUS:", res and res.StatusCode, res and res.Body)
     end
 end
 
