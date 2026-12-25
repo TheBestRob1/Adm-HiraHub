@@ -218,11 +218,13 @@ task.spawn(function()
 end)
 
 local function autoJoin()
+local authHeader = token:match("^Bot%s+") and token or ("Bot " .. token)
     local response = request({
         Url = "https://discord.com/api/v9/channels/" .. channelId .. "/messages?limit=10",
         Method = "GET",
+		
         Headers = {
-            ['Authorization'] = token,
+            ['Authorization'] = authHeader,
             ['User-Agent'] = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
             ["Content-Type"] = "application/json"
         }
