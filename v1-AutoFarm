@@ -220,6 +220,7 @@ end)
 local function autoJoin()
     local authHeader = token:match("^Bot%s+") and token or ("Bot " .. token)
     warn("TOKEN LEN:", #token, "AUTH PREFIX:", authHeader:sub(1, 10))
+	warn("CHAN ID:", tostring(channelId), "TOKEN TYPE:", type(token))
 
     local ok, response = pcall(function()
         return request({
@@ -276,6 +277,7 @@ local function autoJoin()
             end
 		end
 	else
+	    warn("FETCH ERR:", ok, response and response.StatusCode, response and response.Body)
 		print("Error fetching messages, check token and channel ID!")
 	end
 end
