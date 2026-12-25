@@ -218,28 +218,33 @@ task.spawn(function()
 end)
 
 local function autoJoin()
-local ok, response = pcall(function()
-    return request({
-        Url = "https://discord.com/api/v9/channels/" .. channelId .. "/messages?limit=10",
-        Method = "GET",
-        Headers = {
-            ["Authorization"] = authHeader,
-            ["User-Agent"] = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-            ["Content-Type"] = "application/json"
-        }
-    })
-end)
+    local authHeader = token:match("^Bot%s+") and token or ("Bot " .. token)
+    warn("TOKEN LEN:", #token, "AUTH PREFIX:", authHeader:sub(1, 10))
 
-warn("AUTOJOIN OK:", ok, "TYPE:", type(response), "CODE:", ok and response and response.StatusCode)
+    local ok, response = pcall(function()
+        return request({
+            Url = "https://discord.com/api/v9/channels/" .. channelId .. "/messages?limit=10",
+            Method = "GET",
+            Headers = {
+                ["Authorization"] = authHeader,
+                ["User-Agent"] = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+                ["Content-Type"] = "application/json"
+            }
+        })
+    end)
 
-if ok and response and response.StatusCode == 200 then
-    local messages = HttpServ:JSONDecode(response.Body)
-    if #messages == 0 then
-        print("No messages found in webhook.")
-        return
+    warn("AUTOJOIN OK:", ok, "TYPE:", type(response), "CODE:", ok and response and response.StatusCode)
+
+    if ok and response and response.StatusCode == 200 then
+        local messages = HttpServ:JSONDecode(response.Body)
+        if #messages == 0 then
+            print("No messages found in webhook.")
+            return
+        end
+        -- lanjutkan parsing messages / jobId di sini
+    else
+        warn("FETCH FAILED:", ok, response and response.StatusCode, response and response.Body)
     end
-else
-    warn("FETCH FAILED:", ok, response and response.StatusCode, response and response.Body)
 end
 
     if response.StatusCode == 200 then
@@ -284,7 +289,6 @@ end
         end
     else
         print("Error fetching messages, check token and channel ID!")
-		warn("FETCH STATUS:", res and res.StatusCode, res and res.Body)
     end
 end
 
