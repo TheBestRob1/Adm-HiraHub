@@ -281,6 +281,6 @@ local function autoJoin()
 	end
 end
 
-while wait(20) do
+while wait(5) do
     autoJoin()
 end
