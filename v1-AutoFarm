@@ -286,11 +286,10 @@ end
             else
                 print("No valid teleport data found in message.")
             end
-        end
-    else
-        print("Error fetching messages, check token and channel ID!")
-    end
-end
+		else
+		    print("Error fetching messages, check token and channel ID!")
+		end
+	end
 
 while wait(5) do
     autoJoin()
